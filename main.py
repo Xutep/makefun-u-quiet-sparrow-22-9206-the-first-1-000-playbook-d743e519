@@ -18,6 +18,8 @@ OUTPUT_FILENAME = "entry.txt"
 
 
 def main() -> None:
+    if not TEXT.strip():
+        raise ValueError("playbook text must not be empty")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, OUTPUT_FILENAME)
